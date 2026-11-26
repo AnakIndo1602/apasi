@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <meta name="description" content="Explore estimated compensation at the world's highest-paying companies. Compare salary ranges by role, country, and industry.">
+  <title>CompScope — Find your worth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="CompScope home"><span class="brand-mark">C</span><span>comp<span class="brand-light">scope</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a class="active" href="#rankings">Explore salaries</a><a href="#methodology">How it works</a></nav>
+    <a class="nav-cta" href="#rankings">Explore rankings <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> THE GLOBAL PAY INDEX · 2025</div>
+        <h1>Know what you're<br>really <span>worth.</span></h1>
+        <p class="hero-description">A clearer view of compensation at the companies setting the bar. Explore, compare, and make your next move with confidence.</p>
+        <a class="hero-link" href="#rankings">Explore company rankings <span aria-hidden="true">↓</span></a>
+        <div class="hero-proof"><div class="avatar-stack"><span>J</span><span>A</span><span>M</span><span>+</span></div><p><strong>Built for better career decisions</strong><br>Salary estimates, all in one place</p></div>
+      </div>
+      <div class="hero-visual" aria-label="Featured salary statistic">
+        <div class="visual-grid"></div><div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="floating-tag tag-top"><span class="tag-icon">↗</span><span><b>+12.8%</b><small>year-over-year</small></span></div>
+        <div class="salary-card"><div class="card-label"><span class="card-label-dot"></span> HIGHEST AVG. TOTAL COMP</div><div class="big-salary">$284,500<span>/yr</span></div><div class="salary-company"><span class="company-symbol nvidia">N</span><span><b>NVIDIA</b><small>Technology · United States</small></span><span class="card-arrow">↗</span></div><div class="mini-chart"><div class="chart-bars"><i style="height:27%"></i><i style="height:39%"></i><i style="height:33%"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:67%"></i><i style="height:60%"></i><i style="height:78%"></i><i style="height:72%"></i><i style="height:100%"></i></div><div class="chart-caption"><span>2020</span><span>COMPENSATION TREND</span><span>2025</span></div></div></div>
+        <div class="floating-tag tag-bottom"><span class="sparkle">✳</span><span><b>Know your market</b><small>Make your next move count</small></span></div>
+        <div class="visual-footnote">Illustrative estimates · See methodology</div>
+      </div>
+    </section>
+
+    <section class="stat-strip" aria-label="Index highlights"><div><strong>50<span>+</span></strong><small>COMPANIES TRACKED</small></div><div><strong>12</strong><small>INDUSTRIES</small></div><div><strong>8</strong><small>MARKETS</small></div><div class="strip-note"><span class="strip-spark">✳</span><p>Compensation is more than a number.<br><b>Get the full picture.</b></p></div></section>
+
+    <section class="rankings-section" id="rankings">
+      <div class="section-heading"><div><div class="eyebrow muted-eyebrow">THE COMPENSATION INDEX</div><h2>Where top talent<br><span>gets paid.</span></h2></div><p class="section-intro">Explore estimated annual compensation at leading global companies. Compare companies, markets, and roles to find where you fit.</p></div>
+      <div class="ranking-controls">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search companies or industries..." aria-label="Search companies or industries"><kbd>⌘ K</kbd></label>
+        <label class="select-wrap"><span class="sr-only">Filter by location</span><select id="locationFilter"><option value="all">🌐  All locations</option><option value="United States">🇺🇸  United States</option><option value="United Kingdom">🇬🇧  United Kingdom</option><option value="Switzerland">🇨🇭  Switzerland</option><option value="Singapore">🇸🇬  Singapore</option><option value="India">🇮🇳  India</option><option value="Germany">🇩🇪  Germany</option><option value="Canada">🇨🇦  Canada</option><option value="Netherlands">🇳🇱  Netherlands</option></select></label>
+        <label class="select-wrap"><span class="sr-only">Filter by industry</span><select id="industryFilter"><option value="all">All industries</option><option>Technology</option><option>Finance</option><option>Healthcare</option><option>Consulting</option><option>Energy</option></select></label>
+        <label class="select-wrap sort-select"><span class="sr-only">Sort rankings</span><select id="sortSelect"><option value="salary-desc">Highest paying</option><option value="salary-asc">Lowest paying</option><option value="name-asc">Company A–Z</option></select></label>
+      </div>
+      <div class="filter-row"><span class="filter-label">POPULAR:</span><button class="chip active" data-industry="all">All companies</button><button class="chip" data-industry="Technology">Technology</button><button class="chip" data-industry="Finance">Finance</button><button class="chip" data-industry="Healthcare">Healthcare</button><span class="results-count" id="resultsCount" aria-live="polite"></span></div>
+      <div class="table-shell"><div class="table-scroll"><table><thead><tr><th class="rank-col">RANK</th><th>COMPANY</th><th>INDUSTRY</th><th>LOCATION</th><th>AVG. TOTAL COMP <span class="info-dot" title="Estimated annual total compensation, including base salary and typical bonus/equity.">i</span></th><th>EST. RANGE / YEAR</th><th></th></tr></thead><tbody id="companyRows"></tbody></table></div><div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>No matching companies</h3><p>Try changing your search or filters.</p><button id="resetFilters">Reset filters</button></div></div>
+      <p class="data-note"><span>ⓘ</span> Salary figures are illustrative estimates for demonstration purposes—not verified compensation data. Actual pay varies by role, level, location, and experience.</p>
+      <div class="table-footer"><span id="showingText">Showing top companies</span><a href="#methodology">About our estimates <span>↗</span></a></div>
+    </section>
+
+    <section class="insight-banner"><div class="insight-icon">✳</div><div><span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h2>Don't just find a job.<br><span>Find your value.</span></h2></div><a href="#rankings" class="banner-button">Explore the index <span>↗</span></a><div class="banner-decoration"></div></section>
+
+    <section class="methodology" id="methodology"><div><div class="eyebrow muted-eyebrow">A NOTE ON THE NUMBERS</div><h2>Clarity over<br><span>guesswork.</span></h2></div><div class="method-copy"><p>CompScope is a front-end demonstration of a salary exploration experience. The company figures shown are static, illustrative sample data and are not sourced from employers or verified salary reports.</p><p>For real compensation decisions, compare multiple sources and account for job level, location, equity, bonus, benefits, and experience. This demo does not provide financial or career advice.</p></div><div class="method-points"><div><span>01</span><b>Compare total compensation</b><small>See sample annual estimates and ranges side by side.</small></div><div><span>02</span><b>Filter by market and industry</b><small>Focus on the locations and sectors that matter to you.</small></div><div><span>03</span><b>Use data thoughtfully</b><small>Estimates are a starting point for research, not a promise.</small></div></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">C</span><span>comp<span class="brand-light">scope</span></span></a><span>Make your next move with confidence.</span><span>© 2025 CompScope · Demo data</span></footer>
+</body>
+</html>
